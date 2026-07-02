@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: codforge-site
+    runtime: static
+    buildCommand: echo "CodForge static site ready"
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

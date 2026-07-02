@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>E-Spider | Educational Technology Platform</title>
+  <link rel='stylesheet' href='style.css'>
+</head>
+<body>
+  <header class='site-header' id='top'>
+    <nav class='nav-shell' aria-label='Primary navigation'>
+      <a href='#top' class='brand' aria-label='E-Spider home'>
+        <span class='brand-mark' aria-hidden='true'>
+          <svg viewBox='0 0 42 42'><path d='M21 4 36 13v17L21 38 6 30V13L21 4Z'/><circle cx='21' cy='21' r='6'/><path d='M21 4v34M6 13l30 17M36 13 6 30'/></svg>
+        </span>
+        <span>E-Spider</span>
+      </a>
+      <button class='menu-toggle' id='mobileMenu' aria-label='Open menu' aria-expanded='false'><span></span><span></span><span></span></button>
+      <div class='nav-links' id='navLinks'>
+        <a href='#courses'>Courses</a>
+        <a href='#dashboard'>Dashboard</a>
+        <a href='#paths'>Paths</a>
+        <a href='#live'>Live Classes</a>
+        <a href='#pricing'>Pricing</a>
+        <a href='#contact' class='nav-cta'>Book demo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class='hero section-pad'>
+      <div class='hero-copy'>
+        <p class='eyebrow'>Adaptive learning web for modern tech careers</p>
+        <h1>Spin a smarter path from curiosity to career-ready skill.</h1>
+        <p class='hero-text'>E-Spider blends structured courses, live studios, mentor reviews, micro-quizzes, and progress intelligence into one beautifully connected learning platform.</p>
+        <div class='hero-actions'>
+          <button class='btn primary' id='startFree'>Start learning free</button>
+          <button class='btn ghost' id='viewCalendar'>View live calendar</button>
+        </div>
+        <div class='trust-row' aria-label='Platform statistics'>
+          <span><strong>42k+</strong> learners</span>
+          <span><strong>96%</strong> lesson completion</span>
+          <span><strong>180</strong> mentor labs monthly</span>
+        </div>
+      </div>
+      <div class='hero-visual' aria-label='E-Spider learning network illustration'>
+        <div class='web-card'>
+          <svg class='web-svg' viewBox='0 0 520 520' aria-hidden='true'>
+            <defs><radialGradient id='glow' cx='50%' cy='50%' r='55%'><stop offset='0%' stop-color='#74f7ff' stop-opacity='.65'/><stop offset='100%' stop-color='#101932' stop-opacity='0'/></radialGradient></defs>
+            <circle cx='260' cy='260' r='230' fill='url(#glow)'/>
+            <g class='web-lines' fill='none'><circle cx='260' cy='260' r='78'/><circle cx='260' cy='260' r='145'/><circle cx='260' cy='260' r='212'/><path d='M260 48v424M48 260h424M110 110l300 300M410 110 110 410M260 48 410 410M260 48 110 410M48 260 410 110M48 260 410 410'/></g>
+            <g class='nodes'><circle cx='260' cy='260' r='38'/><circle cx='260' cy='116' r='17'/><circle cx='386' cy='188' r='15'/><circle cx='352' cy='376' r='18'/><circle cx='138' cy='335' r='15'/><circle cx='157' cy='159' r='18'/></g>
+          </svg>
+          <div class='floating-chip chip-one'>AI Tutor<br><strong>online</strong></div>
+          <div class='floating-chip chip-two'>Skill Map<br><strong>83%</strong></div>
+          <div class='floating-chip chip-three'>Live Lab<br><strong>Today 7 PM</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class='feature-strip' aria-label='Core platform features'>
+      <article><span>01</span><h3>Course graph</h3><p>Prerequisites, projects, and skill outcomes connected like a web.</p></article>
+      <article><span>02</span><h3>Mentor loops</h3><p>Live review rooms with practical feedback from senior engineers.</p></article>
+      <article><span>03</span><h3>Progress pulse</h3><p>Momentum scoring, lesson streaks, and certificate readiness.</p></article>
+    </section>
+
+    <section class='section-pad' id='courses'>
+      <div class='section-heading'>
+        <p class='eyebrow'>Course marketplace</p>
+        <h2>Choose your next strand of learning.</h2>
+        <p>Filter career-focused programs, inspect outcomes, and enroll instantly in this prototype.</p>
+      </div>
+      <div class='catalog-tools'>
+        <label class='search-box'>
+          <span>Search courses</span>
+          <input id='searchInput' type='search' placeholder='Try JavaScript, cloud, UX...'>
+        </label>
+        <label><span>Track</span><select id='categoryFilter'><option value='all'>All tracks</option><option>Frontend</option><option>Backend</option><option>Data</option><option>Design</option><option>Cloud</option></select></label>
+        <label><span>Level</span><select id='levelFilter'><option value='all'>All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+        <label><span>Sort</span><select id='sortFilter'><option value='popular'>Most popular</option><option value='rating'>Top rated</option><option value='short'>Shortest</option></select></label>
+      </div>
+      <div class='catalog-summary'><span id='courseCount'>0 courses</span><button class='text-btn' id='clearFilters'>Clear filters</button></div>
+      <div class='course-grid' id='coursesGrid'></div>
+      <div class='empty-state' id='noCourses' hidden><strong>No matching strands found.</strong><p>Try a broader keyword or reset filters to see the full E-Spider catalog.</p></div>
+    </section>
+
+    <section class='section-pad cockpit' id='dashboard'>
+      <div class='section-heading light'>
+        <p class='eyebrow'>Student cockpit</p>
+        <h2>Your learning web updates as you enroll.</h2>
+        <p>Track courses, push progress, and know when a certificate is ready.</p>
+      </div>
+      <div class='dashboard-grid'>
+        <div class='stat-card'><span>Enrolled courses</span><strong id='dashStatCourses'>0</strong></div>
+        <div class='stat-card'><span>Average progress</span><strong id='dashStatProgress'>0%</strong></div>
+        <div class='stat-card'><span>Hours unlocked</span><strong id='dashStatHours'>0</strong></div>
+      </div>
+      <div class='enrolled-panel'>
+        <div class='panel-title'><h3>Active learning strands</h3><button class='text-btn bright' id='browseMore'>Browse more</button></div>
+        <div id='enrolledList' class='enrolled-list'></div>
+      </div>
+    </section>
+
+    <section class='section-pad' id='paths'>
+      <div class='section-heading'>
+        <p class='eyebrow'>Guided pathways</p>
+        <h2>Follow a structured route, not scattered tutorials.</h2>
+      </div>
+      <div class='tabs' role='tablist' aria-label='Learning paths'>
+        <button class='tab active' data-path='web' role='tab' aria-selected='true'>Web Engineer</button>
+        <button class='tab' data-path='data' role='tab' aria-selected='false'>Data Analyst</button>
+        <button class='tab' data-path='cloud' role='tab' aria-selected='false'>Cloud Builder</button>
+      </div>
+      <div class='path-panels'>
+        <article class='path-panel active' data-panel='web'><h3>Web Engineer Sprint</h3><p>HTML architecture, CSS systems, JavaScript apps, API integration, testing, and portfolio deployment.</p><ol><li>Foundations studio</li><li>Component systems</li><li>Interactive capstone</li><li>Career review</li></ol><button class='btn secondary save-path'>Save roadmap</button></article>
+        <article class='path-panel' data-panel='data'><h3>Data Analyst Launchpad</h3><p>Spreadsheets, SQL, Python notebooks, visualization, storytelling, and analytics project reviews.</p><ol><li>Data hygiene</li><li>Query practice</li><li>Dashboard craft</li><li>Insight presentation</li></ol><button class='btn secondary save-path'>Save roadmap</button></article>
+        <article class='path-panel' data-panel='cloud'><h3>Cloud Builder Track</h3><p>Linux, networking, containers, CI/CD, cloud deployment patterns, and reliability fundamentals.</p><ol><li>Command line fluency</li><li>Container labs</li><li>Deployment pipelines</li><li>Monitoring clinic</li></ol><button class='btn secondary save-path'>Save roadmap</button></article>
+      </div>
+    </section>
+
+    <section class='section-pad live' id='live'>
+      <div class='section-heading light'>
+        <p class='eyebrow'>Live studios</p>
+        <h2>Reserve a seat in mentor-led practice rooms.</h2>
+      </div>
+      <div class='schedule-grid'>
+        <article class='session-card'><span class='session-date'>Tue · 18 Jun</span><h3>Debugging JavaScript like a senior</h3><p>Trace async bugs, browser tools, and test-first fixes.</p><button class='btn small' data-session='Debugging JavaScript'>Reserve seat</button></article>
+        <article class='session-card'><span class='session-date'>Thu · 20 Jun</span><h3>SQL portfolio teardown</h3><p>Turn raw query exercises into employer-ready case studies.</p><button class='btn small' data-session='SQL portfolio teardown'>Reserve seat</button></article>
+        <article class='session-card'><span class='session-date'>Sat · 22 Jun</span><h3>Cloud deploy clinic</h3><p>Ship a containerized app and read production logs confidently.</p><button class='btn small' data-session='Cloud deploy clinic'>Reserve seat</button></article>
+      </div>
+    </section>
+
+    <section class='section-pad mentor-quiz'>
+      <div class='mentor-card'>
+        <p class='eyebrow'>Mentor network</p>
+        <h2>Feedback from practitioners, not faceless grading.</h2>
+        <p>Book code reviews, mock interviews, and portfolio critiques with vetted mentors across frontend, data, design, and cloud.</p>
+        <button class='btn secondary' id='askMentor'>Ask for mentor match</button>
+      </div>
+      <div class='quiz-card' aria-live='polite'>
+        <h3>Two-minute skill pulse</h3>
+        <p>Which CSS feature is best for fluid typography across screen sizes?</p>
+        <div class='quiz-options'>
+          <button data-answer='wrong'>position: fixed</button>
+          <button data-answer='correct'>clamp()</button>
+          <button data-answer='wrong'>z-index</button>
+        </div>
+        <p id='quizResult' class='quiz-result'>Choose an answer to get instant feedback.</p>
+      </div>
+    </section>
+
+    <section class='section-pad pricing' id='pricing'>
+      <div class='section-heading'>
+        <p class='eyebrow'>Flexible access</p>
+        <h2>Plans for explorers, teams, and career switchers.</h2>
+        <label class='billing-toggle'><span>Monthly</span><input type='checkbox' id='pricingToggle'><span class='switch'></span><span>Yearly · save 20%</span></label>
+      </div>
+      <div class='pricing-grid'>
+        <article class='price-card'><h3>Starter</h3><p>Self-paced foundations and community help.</p><strong><span class='price' data-monthly='0' data-yearly='0'>$0</span><small>/mo</small></strong><ul><li>3 free courses</li><li>Community forum</li><li>Weekly skill pulse</li></ul><button class='btn ghost plan-btn' data-plan='Starter'>Choose Starter</button></article>
+        <article class='price-card featured'><span class='badge'>Most chosen</span><h3>Pro Learner</h3><p>Full catalog, live studios, and certificates.</p><strong><span class='price' data-monthly='29' data-yearly='23'>$29</span><small>/mo</small></strong><ul><li>Unlimited courses</li><li>Live mentor labs</li><li>Certificate projects</li></ul><button class='btn primary plan-btn' data-plan='Pro Learner'>Choose Pro</button></article>
+        <article class='price-card'><h3>Team Web</h3><p>Manager insights and private cohorts.</p><strong><span class='price' data-monthly='79' data-yearly='63'>$79</span><small>/seat</small></strong><ul><li>Team dashboard</li><li>Private workshops</li><li>Progress exports</li></ul><button class='btn ghost plan-btn' data-plan='Team Web'>Choose Team</button></article>
+      </div>
+    </section>
+
+    <section class='section-pad contact' id='contact'>
+      <div>
+        <p class='eyebrow'>Book a platform tour</p>
+        <h2>See how E-Spider can map your learning goals.</h2>
+        <p>Tell us what you want to build. The form validates locally and creates an instant confirmation state for this prototype.</p>
+        <form class='newsletter' id='newsletterForm' novalidate>
+          <label for='newsletterEmail'>Get the monthly learning web digest</label>
+          <div><input id='newsletterEmail' type='email' placeholder='you@example.com'><button class='btn small' type='submit'>Subscribe</button></div>
+        </form>
+      </div>
+      <form class='demo-form' id='demoForm' novalidate>
+        <label>Name<input name='name' type='text' autocomplete='name' required></label>
+        <label>Email<input name='email' type='email' autocomplete='email' required></label>
+        <label>Learning goal<select name='goal' required><option value=''>Select a goal</option><option>Start a tech career</option><option>Upskill my team</option><option>Build a portfolio</option><option>Prepare for interviews</option></select></label>
+        <label>Message<textarea name='message' rows='4' placeholder='I want to learn...'></textarea></label>
+        <button class='btn primary' type='submit'>Request demo</button>
+        <p class='form-success' id='demoSuccess' hidden>Demo request staged. An E-Spider advisor would follow up in a real deployment.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class='footer'>
+    <a href='#top' class='brand'><span class='brand-mark' aria-hidden='true'><svg viewBox='0 0 42 42'><path d='M21 4 36 13v17L21 38 6 30V13L21 4Z'/><circle cx='21' cy='21' r='6'/></svg></span><span>E-Spider</span></a>
+    <p>Connected learning for ambitious builders.</p>
+  </footer>
+
+  <div class='modal' id='courseModal' hidden role='dialog' aria-modal='true' aria-labelledby='modalTitle'>
+    <div class='modal-panel'>
+      <button class='modal-close' id='closeModal' aria-label='Close course details'>×</button>
+      <div id='modalContent'></div>
+    </div>
+  </div>
+  <div class='toast' id='toast' role='status' aria-live='polite'></div>
+  <script src='script.js'></script>
+</body>
+</html>
